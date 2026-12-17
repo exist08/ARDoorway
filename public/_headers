@@ -1,0 +1,11 @@
+# Netlify: these two headers let the detector use more than one CPU core.
+/*
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: require-corp
+  Permissions-Policy: camera=(self), accelerometer=(self), gyroscope=(self)
+
+/models/*
+  Cache-Control: public, max-age=86400
+
+/ort/*
+  Cache-Control: public, max-age=86400

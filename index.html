@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Doorway</title>
+  <meta name="description" content="A 1v1 shooter where your home is the map.">
+  <meta name="theme-color" content="#dcd8e6">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon-192.png">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+</head>
+<body data-screen="home">
+  <video id="cam" playsinline muted autoplay></video>
+  <div id="blaze"></div>
+  <canvas id="gun"></canvas>
+
+  <main id="home" class="sheet">
+    <canvas id="plan" aria-hidden="true"></canvas>
+    <div class="words">
+      <h1>Doorway</h1>
+      <p id="pitch">A 1v1 shooter where your home is the map. Your camera finds the other player, and your walls are real cover.</p>
+      <button id="go" class="big">Start a match</button>
+      <button id="solo" class="plain">Practice alone</button>
+      <p class="note">Clear the floor first, and don’t run. Video never leaves your phone.</p>
+    </div>
+  </main>
+
+  <main id="invite" class="sheet">
+    <div class="code"><div id="qr" role="img" aria-label="Code to join this match"></div></div>
+    <div class="words">
+      <h2 id="inviteTitle">Scan this with the other phone</h2>
+      <p id="inviteText"></p>
+      <button id="begin" class="big" disabled>Start the match</button>
+      <button id="share" class="plain">Send the link instead</button>
+      <button id="inviteBack" class="plain quiet">Leave</button>
+    </div>
+  </main>
+
+  <section id="hud" aria-label="Game">
+    <canvas id="boxes" hidden></canvas>
+    <div id="hurt"></div>
+    <div id="cross"><i></i><i></i><i></i><i></i><b></b></div>
+    <div id="dmg" aria-hidden="true"></div>
+    <div class="tl">
+      <button id="menu" aria-label="Menu"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg></button>
+      <div class="health" role="meter" aria-label="Your health" aria-valuemin="0" aria-valuemax="100"><span id="hp">100</span><div class="bar"><div id="hpbar"></div></div></div>
+    </div>
+    <div id="score" aria-label="Score"><span id="mine">0</span><span id="theirs">0</span></div>
+    <div class="ammo"><div id="rounds"></div><span id="ammo">17</span></div>
+    <button id="aim" class="pad">Aim</button>
+    <button id="reload" class="pad">Reload</button>
+    <button id="fire" class="pad">Fire</button>
+    <div id="hint" role="status"></div>
+    <div id="stats" hidden></div>
+    <div id="banner" aria-live="polite"><strong></strong><span></span><em></em></div>
+  </section>
+
+  <dialog id="pause">
+    <h2>Paused for you only</h2>
+    <label class="switch"><span>Show what the detector sees</span><input type="checkbox" id="optBoxes"></label>
+    <label class="switch"><span>Sound</span><input type="checkbox" id="optSound" checked></label>
+    <button id="resume" class="big">Keep playing</button>
+    <button id="leave" class="plain quiet">Leave the match</button>
+  </dialog>
+
+  <main id="over" class="sheet">
+    <div class="words">
+      <h2 id="overTitle"></h2>
+      <p id="overText"></p>
+      <button id="again" class="big">Play again</button>
+      <button id="overLeave" class="plain quiet">Leave</button>
+    </div>
+  </main>
+
+  <div id="toast" role="alert"></div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
