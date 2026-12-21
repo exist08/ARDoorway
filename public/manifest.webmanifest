@@ -1,2 +1,25 @@
-{ "name": "Doorway", "short_name": "Doorway", "start_url": "./", "display": "fullscreen", "orientation": "any", "background_color": "#dcd8e6", "theme_color": "#dcd8e6",
-  "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }, { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }] }
+{
+ "name": "Doorway",
+ "short_name": "Doorway",
+ "start_url": "./",
+ "display": "fullscreen",
+ "orientation": "any",
+ "background_color": "#dcd8e6",
+ "theme_color": "#dcd8e6",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ],
+ "description": "A 1v1 shooter where your home is the map.",
+ "categories": [
+  "games"
+ ]
+}

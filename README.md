@@ -30,6 +30,14 @@ Laptop keys: Space fires, R reloads, Shift aims, D shows the detection boxes.
 | `src/net.ts` | Connecting the two phones |
 | `src/gun.ts`, `tools/make_arms.py` | The pistol and the arms |
 | `src/main.ts`, `src/style.css` | Screens and controls |
+| `how-to-play/index.html`, `src/page.css` | The How to play page |
+| `public/robots.txt`, `sitemap.xml`, `llms.txt`, `og-image.png` | Search engine and AI crawler files, and the link preview image |
+
+## Search
+
+- The Google Search Console verification tag is in `index.html`. After deploying, add `https://ardoorway.netlify.app/sitemap.xml` under Sitemaps in Search Console.
+- When you add a page, list it in `public/sitemap.xml` and `public/llms.txt`, and add it to `rollupOptions.input` in `vite.config.ts`.
+- The 3D gun and the networking load when a player taps a button, which keeps the home page light. Keep heavy imports out of `main.ts`.
 
 ## Good to know
 

@@ -3,8 +3,8 @@ import { encode } from 'uqr';
 import { AIM_ZOOM, DETECT, GAME } from './config';
 import { Camera } from './camera';
 import { Detector, type Zone } from './detector';
-import { Gun } from './gun';
-import { Link } from './net';
+import type { Gun } from './gun';
+import type { Link } from './net';
 import { Match } from './match';
 import { Sound } from './sound';
 import { floorPlan } from './plan';
@@ -13,10 +13,21 @@ const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getEleme
 const body = document.body, hud = $('hud');
 const camera = new Camera($<HTMLVideoElement>('cam'));
 const detector = new Detector(camera);
-const gun = new Gun($<HTMLCanvasElement>('gun'));
 const sound = new Sound();
 const plan = floorPlan($<HTMLCanvasElement>('plan'));
-const gunLoaded = gun.load();
+
+// The 3D gun (three.js and the arms model) and the networking are most of the download, so they only
+// load once someone shows they want to play. The home screen stays light for phones and search engines.
+let gun: Gun | undefined;
+let gunReady: Promise<void> | undefined;
+function loadGun() {
+  gunReady ??= import('./gun').then(async ({ Gun }) => {
+    const g = new Gun($<HTMLCanvasElement>('gun')); await g.load(); g.resize(innerWidth, innerHeight); gun = g;
+  }).catch(e => { gunReady = undefined; throw new Error('The game didn’t finish loading. Check your connection and try again. (' + e.message + ')'); });
+  return gunReady;
+}
+const loadLink = () => import('./net').then(m => m.Link);
+for (const id of ['go', 'solo']) for (const t of ['pointerdown', 'focus']) $(id).addEventListener(t, () => { loadGun().catch(() => {}); if (id === 'go') loadLink().catch(() => {}); }, { once: true });
 
 let match: Match | null = null;        // null while practising
 let solo = false;
@@ -36,7 +47,7 @@ type Screen = 'home' | 'invite' | 'game' | 'over';
 function show(s: Screen) {
   body.dataset.screen = s;
   if (s === 'home') plan.start(); else plan.stop();
-  if (s === 'game') { camera.video.play().catch(() => {}); detector.start(); gun.resize(innerWidth, innerHeight); } else { detector.stop(); release(); }
+  if (s === 'game') { camera.video.play().catch(() => {}); detector.start(); gun?.resize(innerWidth, innerHeight); } else { detector.stop(); release(); }
   document.querySelector<HTMLMetaElement>('meta[name=theme-color]')!.content = s === 'game' ? '#1f1b3d' : s === 'invite' ? '#f6d784' : '#dcd8e6';
 }
 let toastTimer = 0;
@@ -47,7 +58,7 @@ async function prepare() {
   sound.unlock();
   await askForMotion();
   await camera.start();
-  await Promise.all([detector.load(), gunLoaded]);
+  await Promise.all([detector.load(), loadGun()]);
 }
 async function askForMotion() {
   const D = (window as any).DeviceMotionEvent;
@@ -79,7 +90,7 @@ addEventListener('hashchange', homeWords);
 
 $('go').onclick = () => busy($<HTMLButtonElement>('go'), 'Getting the camera ready…', async () => {
   const code = joinCode();
-  await prepare();
+  const [Link] = await Promise.all([loadLink(), prepare()]);
   const link = new Link();
   const m = wire(new Match(code ? 'guest' : 'host', link), link);
   if (code) link.join(code);
@@ -185,8 +196,8 @@ const armed = () => body.dataset.screen === 'game' && (solo || (match?.phase ===
 function pull() {
   const now = performance.now();
   if (!armed() || now < reloadingUntil || now - lastShot < GAME.tapGap) return;
-  if (ammo <= 0) { gun.dryFire(); sound.dry(); lastShot = now; startReload(); return; }
-  lastShot = now; ammo--; paintAmmo(); gun.fire(ammo === 0); sound.shot(); navigator.vibrate?.(18); blaze = 1;
+  if (ammo <= 0) { gun?.dryFire(); sound.dry(); lastShot = now; startReload(); return; }
+  lastShot = now; ammo--; paintAmmo(); gun?.fire(ammo === 0); sound.shot(); navigator.vibrate?.(18); blaze = 1;
   $('cross').classList.add('kick'); setTimeout(() => $('cross').classList.remove('kick'), 70);
   const z = detector.under(); if (z) land(z); else waiting.push({ at: now });
   if (now - lastSeenSomeone > 900) hint('No one in view', 1100);
@@ -212,10 +223,10 @@ function land(z: NonNullable<Zone>) {
 
 function startReload() {
   const now = performance.now(); if (!armed() || now < reloadingUntil || ammo === GAME.magazine) return;
-  reloadingUntil = now + GAME.reloadMs; gun.reload(); sound.reload(); setAim(false);
+  reloadingUntil = now + GAME.reloadMs; gun?.reload(); sound.reload(); setAim(false);
 }
-function refill() { ammo = GAME.magazine; reloadingUntil = 0; waiting = []; gun.cancelReload(); gun.setEmpty(false); paintAmmo(); }
-function setAim(on: boolean) { aiming = on && armed() && performance.now() >= reloadingUntil; gun.setAim(aiming); $('cross').classList.toggle('aim', aiming); }
+function refill() { ammo = GAME.magazine; reloadingUntil = 0; waiting = []; gun?.cancelReload(); gun?.setEmpty(false); paintAmmo(); }
+function setAim(on: boolean) { aiming = on && armed() && performance.now() >= reloadingUntil; gun?.setAim(aiming); $('cross').classList.toggle('aim', aiming); }
 function release() { firing = false; setAim(false); document.querySelectorAll('.pad.down').forEach(p => p.classList.remove('down')); }
 
 function pad(id: string, down: () => void, up: () => void = () => {}) {
@@ -282,7 +293,7 @@ function onMotion(e: DeviceMotionEvent) {
   const [yaw, pitch] = angle === 90 ? [-rx, -ry] : angle === 270 || angle === -90 ? [rx, ry] : [-ry, rx];
   const shake = a ? Math.hypot(a.x ?? 0, a.y ?? 0, a.z ?? 0) : 0;
   bob += (Math.min(1, Math.max(0, (shake - 0.7) / 3)) - bob) * 0.06;
-  gun.setMotion(yaw * -1, pitch * -1, bob);
+  gun?.setMotion(yaw * -1, pitch * -1, bob);
 }
 
 /* ---------- every frame ---------- */
@@ -295,6 +306,7 @@ function frame(now: number) {
   if (reloadingUntil && now >= reloadingUntil) { reloadingUntil = 0; ammo = GAME.magazine; paintAmmo(); }
   if (firing && now - lastShot > GAME.holdGap) pull();
   if (aiming && !armed()) setAim(false);
+  if (!gun) return;
   gun.setRaised(solo || match?.phase === 'live'); gun.update(dt);
 
   const zoom = 1 + (AIM_ZOOM - 1) * gun.aimAmount; detector.zoom = zoom; camera.video.style.transform = zoom > 1.002 ? `scale(${zoom.toFixed(3)})` : '';
@@ -306,8 +318,8 @@ function frame(now: number) {
   $('hurt').style.opacity = String(Math.min(1, missing * 0.75 + hurtFlash));
   if (match) banner();
 }
-detector.onLight = l => gun.setRoomLight(l);
-addEventListener('resize', () => gun.resize(innerWidth, innerHeight));
+detector.onLight = l => gun?.setRoomLight(l);
+addEventListener('resize', () => gun?.resize(innerWidth, innerHeight));
 document.addEventListener('visibilitychange', async () => {
   if (document.hidden) return release();
   // phones cut the camera off when you switch apps
@@ -316,3 +328,4 @@ document.addEventListener('visibilitychange', async () => {
 });
 
 homeWords(); show('home'); requestAnimationFrame(frame);
+if (joinCode()) addEventListener('load', () => setTimeout(() => { loadGun().catch(() => {}); loadLink().catch(() => {}); }, 300), { once: true });

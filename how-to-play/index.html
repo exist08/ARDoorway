@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>How to play ARDoorway: setup, controls and rules</title>
+  <meta name="description" content="Start a 1v1 match on two phones, learn the controls and damage, and see how ARDoorway spots the other player without sending any video.">
+  <link rel="canonical" href="https://ardoorway.netlify.app/how-to-play/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#f6d784">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="ARDoorway">
+  <meta property="og:url" content="https://ardoorway.netlify.app/how-to-play/">
+  <meta property="og:title" content="How to play ARDoorway">
+  <meta property="og:description" content="Start a 1v1 match on two phones, learn the controls and damage, and see how ARDoorway spots the other player without sending any video.">
+  <meta property="og:image" content="https://ardoorway.netlify.app/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Floor plan of a flat where one player's light catches the other in the hallway, next to the name ARDoorway">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../icon-192.png">
+  <link rel="apple-touch-icon" href="../icon-192.png">
+  <link rel="stylesheet" href="../src/page.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://ardoorway.netlify.app/how-to-play/","url":"https://ardoorway.netlify.app/how-to-play/","name":"How to play ARDoorway","description":"Start a 1v1 match on two phones, learn the controls and damage, and see how ARDoorway spots the other player without sending any video.","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://ardoorway.netlify.app/#website","name":"ARDoorway","url":"https://ardoorway.netlify.app/"},"about":{"@id":"https://ardoorway.netlify.app/#game","@type":"VideoGame","name":"ARDoorway","url":"https://ardoorway.netlify.app/"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ARDoorway","item":"https://ardoorway.netlify.app/"},{"@type":"ListItem","position":2,"name":"How to play","item":"https://ardoorway.netlify.app/how-to-play/"}]}}</script>
+</head>
+<body>
+  <header class="bar">
+    <a class="home" href="../">ARDoorway</a>
+    <a class="go" href="../">Open the game</a>
+  </header>
+
+  <main>
+    <div class="lead">
+      <div class="col">
+        <h1>How to play ARDoorway</h1>
+        <p>ARDoorway is a free 1v1 shooter for two phones that runs in the browser. Each phone’s camera looks for the other player, so the rooms around you are the map, and a real wall is real cover.</p>
+      </div>
+    </div>
+
+    <div class="col body">
+      <section>
+        <h2>What you need</h2>
+        <ul>
+          <li>Two phones with a camera. Each one opens the game in its browser and needs camera access.</li>
+          <li>An internet connection to connect the two phones. After that, they talk to each other directly.</li>
+          <li>Room to move, like a home or office with a clear floor, and nobody else around who might walk into view.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Start a match</h2>
+        <ol class="steps">
+          <li>On the first phone, open <a href="../">ardoorway.netlify.app</a> and tap <b>Start a match</b>. Allow the camera when the browser asks.</li>
+          <li>On the second phone, scan the code with the camera app, or have the first player tap <b>Send the link instead</b>. Then tap <b>Join the match</b>.</li>
+          <li>When both phones show “You’re both in,” split up. The first player taps <b>Start the match</b>.</li>
+          <li>You get 8 seconds to find cover. After each round, you both get 6 seconds to find new cover. The first to win 5 rounds wins the match.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>Controls</h2>
+        <dl>
+          <dt>Fire</dt><dd>Tap to shoot, or hold to keep shooting.</dd>
+          <dt>Aim</dt><dd>Hold to raise the sights and zoom in. Aiming also helps the game spot players who are far away.</dd>
+          <dt>Reload</dt><dd>The magazine holds 17 rounds and a reload takes under 2 seconds. Pulling the trigger on an empty gun reloads it too.</dd>
+          <dt>Health</dt><dd>You start each round with 100. A body hit does 23 damage and a head hit does 50.</dd>
+          <dt>On a laptop</dt><dd>Space fires, Shift aims, R reloads and D shows what the detector sees.</dd>
+        </dl>
+      </section>
+
+      <section>
+        <h2>How hits work</h2>
+        <p>When you fire, your phone checks whether a person is under the crosshair. It looks several times a second, using a person detector that runs on the phone itself. A shot counts as a head hit when the crosshair is near the top of someone standing fully in view.</p>
+        <p>The detector can’t tell people apart, so anyone under the crosshair counts as the other player. It can also miss someone who is mostly hidden behind a door frame.</p>
+      </section>
+
+      <section>
+        <h2>Practice alone</h2>
+        <p>Tap <b>Practice alone</b> to try it with one phone. Point it at someone and the game draws a box around each person it finds. It also shows how many times a second it checks: the more checks, the quicker hits register.</p>
+      </section>
+
+      <section>
+        <h2>What gets sent</h2>
+        <p>Camera pictures stay on your phone. The two phones only send each other hits, health and the score. A free matchmaking service, PeerJS, introduces the phones at the start of a match. It learns that two phones connected, not what their cameras see.</p>
+      </section>
+
+      <section>
+        <h2>Play safely</h2>
+        <ul>
+          <li>Clear the floor and keep away from stairs.</li>
+          <li>Walk, don’t run. You’ll be looking at a screen.</li>
+          <li>Only play with people who know it’s a game, and not in public places.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>If something goes wrong</h2>
+        <dl>
+          <dt>The camera won’t start</dt><dd>The browser has blocked it for this site. Allow the camera in the browser’s site settings, then try again.</dd>
+          <dt>The second phone can’t join</dt><dd>Put both phones on the same Wi-Fi and try again. If the game says the match isn’t open any more, start a new one.</dd>
+          <dt>Shots don’t register</dt><dd>Open Practice alone and check that the other player gets a box. Better light helps, and so does holding Aim for players far away.</dd>
+          <dt>One phone drops out</dt><dd>The match pauses until it comes back, then the round restarts with a countdown.</dd>
+        </dl>
+      </section>
+
+      <p class="end"><a class="go" href="../">Open the game</a></p>
+    </div>
+  </main>
+
+  <footer class="col foot">
+    <p>ARDoorway is open source. <a href="https://github.com/exist08/ARDoorway">See the code on GitHub</a></p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,15 @@
+# ARDoorway
+
+> ARDoorway is a free 1v1 augmented reality shooter for two phones that runs in the browser, with no app to install. Each phone's camera looks for the other player with a person detector that runs on the phone, so the rooms around you are the map and real walls are cover. Video never leaves the phone; the phones only exchange hits, health and score.
+
+## Pages
+
+- [Play ARDoorway](https://ardoorway.netlify.app/): start a match, join one from an invite link, or practise alone
+- [How to play](https://ardoorway.netlify.app/how-to-play/): what you need, starting a match, controls, damage, how hits are detected, privacy and safety
+
+## Facts
+
+- Players: 2 (1v1), plus a single-player practice mode
+- Rules: 100 health, 23 damage for a body hit and 50 for a head hit, 17-round magazine, first to 5 rounds wins
+- Price: free
+- Source code: https://github.com/exist08/ARDoorway
